@@ -1,0 +1,86 @@
+doctype html
+html(lang="en")
+  include fragments/head.pug
+  body
+    include fragments/navbar.pug
+    .container.bg-white.mt-4.p-4.rounded-4.shadow-sm
+      .row
+        .col-12.col-lg-4.text-center.d-flex.align-items-center.justify-content-center.border-end
+          .d-flex.flex-column
+            h5.text-secondary.mb-3 ผู้ดูแลรายวิชานี้
+            i.bi.bi-person-circle.align-self-center.mb-3.text-secondary(style="font-size: 120px;")
+            h5.fw-bold=username
+            span.text-muted=position
+        .col-12.col-lg-8.ps-lg-5
+          .d-flex.flex-column.flex-md-row.justify-content-between.align-items-center.mb-4.border-bottom.pb-3
+            h3.text-primary.mb-3.mb-md-0 รายละเอียดข้อมูลรายวิชา
+            if resultsObj[0].status == 'เปิดการสอน'
+               button.btn.btn-danger.shadow-sm.close-subject-btn(data-href=`/subject_details/subject_close?sequence=${resultsObj[0].subjects_sequence}`)
+                 i.bi.bi-x-circle.me-2
+                 | ปิดรายวิชานี้
+            else
+               button.btn.btn-secondary.shadow-sm(disabled)
+                 i.bi.bi-check-circle.me-2
+                 | ปิดรายวิชาแล้ว
+          .row.g-3
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="subjects_code") รหัสวิชา
+              input.form-control.shadow-sm(type="text", name="subjects_code", id="subjects_code" value=resultsObj[0].subjects_code, disabled)
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="subjects_name") ชื่อวิชา
+              input.form-control.shadow-sm(type="text", name="subjects_name", id="subjects_name" value=resultsObj[0].subjects_name, disabled)
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="education_level") ระดับชั้นการศึกษา
+              select.form-select.shadow-sm(name="education_level", id="education_level", required, disabled)
+                option(value="0")=resultsObj[0].education_level
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="department") สาขาวิชา
+              select.form-select.shadow-sm(name="department", id="department", required, disabled)
+                option(value="0")=resultsObj[0].department
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="") ห้อง
+              input.form-control.shadow-sm(type="text",value=resultsObj[0].room, disabled)
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="education_year") ปีการศึกษา 
+              input.form-control.shadow-sm(type="number", name="education_year", id="education_year", value=resultsObj[0].education_year, disabled)
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="number_students") จำนวนนักเรียนทั้งหมด
+              input.form-control.shadow-sm(type="number", name="number_students", id="number_students", value=resultsObj[0].number_students, disabled)
+            .col-12.col-md-6
+              label.form-label.text-secondary(for="status") สถานะ
+              input.form-control.shadow-sm.text-success.fw-bold(type="text",value=resultsObj[0].status, disabled)
+            .col-12.mt-3
+              label.form-label.text-secondary ช่วงเวลาการสอน
+              .input-group
+                span.input-group-text.bg-light เริ่มต้น
+                input.form-control(type="text", name="start_date", id="start_date", value=resultsObj[0].start_date, disabled)
+                span.input-group-text.bg-light สิ้นสุด
+                input.form-control(type="text", name="end_date", id="end_date", value=resultsObj[0].end_date, disabled)
+          .d-flex.justify-content-end.mt-4
+             a.btn.btn-secondary.shadow-sm.px-4(href="/dashboard") ย้อนกลับ
+    include fragments/footer.pug
+
+    script.
+      // SweetAlert2 for Close Subject Confirmation
+      const closeBtn = document.querySelector('.close-subject-btn');
+      if(closeBtn) {
+        closeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const href = this.getAttribute('data-href');
+          
+          Swal.fire({
+            title: 'ยืนยันการปิดรายวิชา?',
+            text: "คุณต้องการปิดรายวิชานี้ใช่หรือไม่?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'ยืนยันปิดรายวิชา',
+            cancelButtonText: 'ยกเลิก'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = href;
+            }
+          })
+        });
+      }

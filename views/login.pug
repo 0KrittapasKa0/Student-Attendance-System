@@ -1,0 +1,273 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title เข้าสู่ระบบ - ระบบเช็คชื่อนักเรียน
+    //- Favicon
+    link(rel="icon", type="image/webp", href="/images/logo.webp")
+    link(rel="apple-touch-icon", href="/images/logo.webp")
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css", rel="stylesheet")
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css")
+    link(href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap", rel="stylesheet")
+    style.
+      body {
+        font-family: 'Prompt', sans-serif;
+        background-color: #f8f9fa; /* Match Landing Page */
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+      .login-wrapper {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%); /* Subtle gradient like Landing */
+      }
+      .login-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+        width: 100%;
+        max-width: 900px;
+        min-height: 550px;
+        border: 1px solid rgba(0,0,0,0.05);
+      }
+      .login-sidebar {
+        background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      /* Decorative circle in sidebar */
+      .login-sidebar::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+      }
+      .login-sidebar::after {
+        content: '';
+        position: absolute;
+        bottom: -50px;
+        left: -50px;
+        width: 150px;
+        height: 150px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+      }
+      
+      .login-form-section {
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .form-control {
+        padding: 12px;
+        border-radius: 10px;
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+      }
+      .form-control:focus {
+        border-color: #0d6efd;
+        background-color: #fff;
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+      }
+      .input-group-text {
+        border-radius: 10px 0 0 10px;
+        border: 1px solid #e9ecef;
+        background-color: #f8f9fa;
+        border-right: none;
+      }
+      .form-control.border-start-0 {
+        border-left: none;
+        border-radius: 0 10px 10px 0;
+      }
+      
+      /* Shared Gradient Button */
+      .btn-primary-gradient {
+        background: linear-gradient(135deg, #0d6efd 0%, #0099ff 100%);
+        border: none;
+        color: white;
+        padding: 12px;
+        border-radius: 50px;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        transition: all 0.3s;
+        width: 100%;
+        display: block;
+      }
+      .btn-primary-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4);
+        color: white;
+      }
+
+      .contact-admin {
+        cursor: pointer;
+        color: #6c757d;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+        font-weight: 500;
+      }
+      .contact-admin:hover {
+        color: #0d6efd;
+      }
+
+  body
+    .login-wrapper
+      .login-card
+        .row.g-0.h-100
+          //- Sidebar (Hidden on small screens)
+          .col-lg-6.d-none.d-lg-flex.login-sidebar
+            div(style="z-index: 2;")
+                .bg-white.rounded-circle.p-3.mb-4.d-inline-block.shadow(style="width: 150px; height: 150px; display: flex; align-items: center; justify-content: center;")
+                  img(src="/images/logo.webp", alt="Logo", style="width: 100%; height: 100%; object-fit: contain;")
+                h2.fw-bold.mb-2 ระบบเช็คชื่อออนไลน์ (System Demo)
+                p.opacity-75 Student Attendance System Demo
+                .mt-5.pt-5
+                   small.d-block.opacity-50 © 2024-2026 wintapas
+                   small.d-block.opacity-50 All rights reserved.
+
+          //- Login Form
+          .col-lg-6.login-form-section
+            .text-center.mb-4.d-lg-none
+               img.mb-3(src="/images/logo.webp", alt="Logo", width="60")
+               h4.fw-bold.text-primary ระบบเช็คชื่อออนไลน์ (System Demo)
+            
+            h2.fw-bold.text-dark.mb-2 ยินดีต้อนรับกลับ!
+            p.text-muted.mb-4 กรุณาเข้าสู่ระบบเพื่อเริ่มการสอน
+
+            //- Demo Info Alert
+            .alert.alert-info.border-0.shadow-sm.mb-4(style="border-radius: 12px; background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);")
+              .d-flex.align-items-start
+                i.bi.bi-info-circle.me-3.text-info(style="font-size: 1.5rem;")
+                div.flex-grow-1
+                  strong.text-info.d-block.mb-1 ระบบ Demo
+                  p.mb-2.small.text-dark ทดลองใช้งานระบบได้ฟรี
+                  button.btn.btn-sm.btn-outline-info(type="button", onclick="showDemoLogin()", style="border-radius: 20px;")
+                    i.bi.bi-key.me-1
+                    | ดูข้อมูล Login
+
+            form(action="/login", method="post")
+              .mb-3
+                label.form-label.fw-bold.text-secondary.small(for="username") ชื่อผู้ใช้งาน
+                .input-group
+                  span.input-group-text
+                    i.bi.bi-person.text-muted
+                  input.form-control.border-start-0(type="text", name="username", placeholder="Username", required)
+              
+              .mb-3
+                label.form-label.fw-bold.text-secondary.small(for="password") รหัสผ่าน
+                .input-group
+                  span.input-group-text
+                    i.bi.bi-lock.text-muted
+                  input.form-control.border-start-0(type="password", name="password", placeholder="Password", required)
+              
+              .d-flex.justify-content-between.align-items-center.mb-4
+                 .form-check
+                    input.form-check-input(type="checkbox", name="remember", id="remember")
+                    label.form-check-label.small.text-secondary(for="remember") จดจำฉันไว้
+                 span.contact-admin(onclick="showContact()") 
+                    i.bi.bi-question-circle.me-1
+                    | ติดต่อผู้ดูแลระบบ
+
+              .d-grid.mb-3
+                button.btn.btn-primary-gradient(type="submit") 
+                   | เข้าสู่ระบบ
+
+              div.text-center.mt-4
+                 a.small.text-muted.text-decoration-none(href="/") 
+                   i.bi.bi-arrow-left.me-1
+                   | กลับหน้าหลัก
+
+    //- SweetAlert2 Logic
+    script(src="https://cdn.jsdelivr.net/npm/sweetalert2@11")
+    
+    //- Error Handling
+    if error
+       script.
+          Swal.fire({
+            icon: 'error',
+            title: 'เข้าสู่ระบบไม่สำเร็จ',
+            text: '#{error}',
+            confirmButtonColor: '#d33',
+            confirmButtonText: 'ลองใหม่อีกครั้ง',
+            heightAuto: false
+          })
+
+    //- Contact Admin Script
+    script.
+      function showDemoLogin() {
+        Swal.fire({
+          title: 'ข้อมูลสำหรับ Login Demo',
+          html: `
+            <div class="text-start p-3">
+              <p class="mb-3 text-muted">ใช้ข้อมูลนี้เพื่อทดลองเข้าสู่ระบบ:</p>
+              <div class="bg-light p-3 rounded-3 mb-3 border">
+                <p class="mb-2"><strong class="text-primary">ชื่อผู้ใช้งาน:</strong></p>
+                <div class="bg-white p-2 rounded border border-primary" style="font-family: monospace; font-size: 1.1rem;">
+                  <strong>admin</strong>
+                </div>
+              </div>
+              <div class="bg-light p-3 rounded-3 border">
+                <p class="mb-2"><strong class="text-primary">รหัสผ่าน:</strong></p>
+                <div class="bg-white p-2 rounded border border-primary" style="font-family: monospace; font-size: 1.1rem;">
+                  <strong>admin123</strong>
+                </div>
+              </div>
+              <hr class="my-3">
+              <p class="small text-muted mb-1">
+                <i class="bi bi-shield-check text-success me-2"></i>
+                บัญชีนี้มีสิทธิ์ Super Admin สามารถเข้าถึงทุกฟีเจอร์
+              </p>
+              <p class="small text-muted mb-0">
+                <i class="bi bi-info-circle text-info me-2"></i>
+                นี่คือระบบ Demo - ข้อมูลจะถูกรีเซ็ตเป็นระยะ
+              </p>
+            </div>
+          `,
+          icon: 'info',
+          confirmButtonText: 'รับทราบ',
+          confirmButtonColor: '#0d6efd',
+          heightAuto: false,
+          scrollbarPadding: false,
+          width: '500px'
+        });
+      }
+
+      function showContact() {
+        Swal.fire({
+          title: 'ติดต่อผู้ดูแลระบบ',
+          html: `
+            <div class="text-start p-3">
+              <p>หากท่านลืมรหัสผ่าน หรือพบปัญหาการใช้งาน กรุณาติดต่อ:</p>
+              <hr>
+              <p class="mb-2"><i class="bi bi-person-badge me-2 text-primary"></i> <strong>แผนกงานทะเบียนและวัดผล</strong></p>
+              <p class="mb-2"><i class="bi bi-telephone me-2 text-primary"></i> โทร: 02-123-4567 ต่อ 101</p>
+              <p class="mb-0"><i class="bi bi-envelope me-2 text-primary"></i> อีเมล: support@college.ac.th</p>
+            </div>
+          `,
+          icon: 'info',
+          confirmButtonText: 'รับทราบ',
+          confirmButtonColor: '#0d6efd',
+          heightAuto: false,
+          scrollbarPadding: false
+        });
+      }

@@ -1,0 +1,113 @@
+doctype html
+html(lang="en")
+  include fragments/head.pug
+  body
+    include fragments/navbar.pug
+    .container.mt-4.mb-5
+      .row.justify-content-center
+        .col-12.col-lg-10
+          .card.border-0.shadow-lg.rounded-4.overflow-hidden
+            .card-header.bg-gradient.text-white.py-4(style="background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);")
+              h3.mb-0.fw-bold.text-center
+                i.bi.bi-person-circle.me-2
+                | โปรไฟล์ของฉัน
+            .card-body.p-0
+              .row.g-0
+                //- Profile Sidebar
+                .col-12.col-lg-4.bg-light.p-5.text-center.d-flex.flex-column.justify-content-center.align-items-center
+                  .position-relative.d-inline-block.mb-4
+                    i.bi.bi-person-circle.text-secondary(style="font-size: 140px;")
+                    .position-absolute.bottom-0.end-0.bg-success.rounded-circle.border.border-3.border-white(style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;")
+                      i.bi.bi-check-lg.text-white.fw-bold
+                  h4.fw-bold.mb-1.text-dark= username
+                  p.text-muted.mb-0= position
+                  hr.my-4
+                  .text-start
+                    p.small.text-muted.mb-2
+                      i.bi.bi-shield-check.me-2.text-primary
+                      | สถานะบัญชี: 
+                      span.fw-bold.text-success ใช้งานอยู่
+                    p.small.text-muted.mb-0
+                      i.bi.bi-calendar-event.me-2.text-primary
+                      | สมาชิกตั้งแต่: 
+                      span.fw-bold 2025
+
+                //- Form Section
+                .col-12.col-lg-8.p-5
+                  form(action="/profile", method="post")
+                    //- Personal Info Section
+                    h5.text-primary.fw-bold.mb-3
+                      i.bi.bi-person-vcard.me-2
+                      | ข้อมูลส่วนตัว
+                    .row.g-3.mb-4
+                      .col-12.col-md-3
+                        label.form-label.fw-bold.text-secondary.small(for="title") คำนำหน้า
+                        select.form-select.shadow-sm(name="title", id="title", required, style="border-radius: 10px;")
+                          option(value="นาย", selected=(info.title=='นาย')) นาย
+                          option(value="นาง", selected=(info.title=='นาง')) นาง
+                          option(value="นางสาว", selected=(info.title=='นางสาว')) นางสาว
+                          option(value="ดร.", selected=(info.title=='ดร.')) ดร.
+                          option(value="ผศ.ดร.", selected=(info.title=='ผศ.ดร.')) ผศ.ดร.
+                          option(value="อาจารย์", selected=(info.title=='อาจารย์')) อาจารย์
+                      .col-12.col-md-4
+                        label.form-label.fw-bold.text-secondary.small(for="first_name") ชื่อจริง
+                        input.form-control.shadow-sm(type="text", name="first_name", id="first_name", value=info.first_name, required, style="border-radius: 10px;")
+                      .col-12.col-md-5
+                        label.form-label.fw-bold.text-secondary.small(for="last_name") นามสกุล
+                        input.form-control.shadow-sm(type="text", name="last_name", id="last_name", value=info.last_name, required, style="border-radius: 10px;")
+                      .col-12
+                        label.form-label.fw-bold.text-secondary.small(for="position") ตำแหน่ง
+                        input.form-control.shadow-sm(type="text", name="position", id="position", value=info.position, required, style="border-radius: 10px;")
+                    
+                    hr.my-4
+
+                    //- Password Section
+                    h5.text-primary.fw-bold.mb-3
+                      i.bi.bi-shield-lock.me-2
+                      | เปลี่ยนรหัสผ่าน
+                    p.small.text-muted.mb-3
+                      i.bi.bi-info-circle.me-1
+                      | เว้นว่างหากไม่ต้องการเปลี่ยนรหัสผ่าน
+                    .row.g-3.mb-4
+                      .col-12.col-md-6
+                        label.form-label.fw-bold.text-secondary.small(for="password") รหัสผ่านใหม่
+                        .input-group
+                          span.input-group-text.bg-light
+                            i.bi.bi-key.text-muted
+                          input.form-control.shadow-sm(type="password", name="password", id="password", placeholder="••••••••", style="border-radius: 0 10px 10px 0;")
+                      .col-12.col-md-6
+                        label.form-label.fw-bold.text-secondary.small(for="confirm_password") ยืนยันรหัสผ่าน
+                        .input-group
+                          span.input-group-text.bg-light
+                            i.bi.bi-key-fill.text-muted
+                          input.form-control.shadow-sm(type="password", name="confirm_password", id="confirm_password", placeholder="••••••••", style="border-radius: 0 10px 10px 0;")
+
+                    //- Action Buttons
+                    .d-flex.justify-content-end.gap-2.mt-5
+                      a.btn.btn-outline-secondary.px-4.rounded-pill(href="/dashboard") 
+                        i.bi.bi-x-lg.me-2
+                        | ยกเลิก
+                      button.btn.btn-primary.px-5.shadow.rounded-pill(type="submit", style="background: linear-gradient(135deg, #0d6efd 0%, #0099ff 100%); border: none;")
+                        i.bi.bi-check-lg.me-2
+                        | บันทึกการแก้ไข
+
+    include fragments/footer.pug
+
+    script.
+      const form = document.querySelector('form');
+      form.addEventListener('submit', function(e) {
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+
+        if (password && password !== confirm) {
+          e.preventDefault();
+          Swal.fire({
+            icon: 'warning',
+            title: 'รหัสผ่านไม่ตรงกัน',
+            text: 'กรุณากรอกรหัสผ่านใหม่และการยืนยันให้ตรงกัน',
+            confirmButtonText: 'ตกลง',
+            confirmButtonColor: '#ffc107',
+            heightAuto: false
+          });
+        }
+      });

@@ -1,0 +1,78 @@
+doctype html
+html(lang="th")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Document
+    //- Google Fonts - Noto Sans Thai (เข้ากันได้ดีกับ PhantomJS และ Hosting)
+    link(rel="preconnect", href="https://fonts.googleapis.com")
+    link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap", rel="stylesheet")
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css", rel="stylesheet", integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH", crossorigin="anonymous")
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js", integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz", crossorigin="anonymous")
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css")
+    style.
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+      * {
+        font-family: 'Noto Sans Thai', 'Sarabun', 'Prompt', 'Tahoma', sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        font-family: 'Noto Sans Thai', 'Sarabun', 'Prompt', 'Tahoma', sans-serif !important;
+      }
+  body(style="font-family: 'Noto Sans Thai', 'Sarabun', 'Prompt', 'Tahoma', sans-serif;")
+    .container-fluid.p-0
+      .text-center.mb-4
+        img.mb-3(src="https://placehold.co/600x400?text=test+demo", alt="logo", width="80px")
+        h3.fw-bold แบบบันทึกการเข้าเรียน
+        h5=`วิชา ${subject_details[0].subjects_code} ${subject_details[0].subjects_name}`
+        h6=`ระดับชั้น ${subject_details[0].education_level}/${subject_details[0].room} สาขา${subject_details[0].department} ปีการศึกษา ${subject_details[0].education_year}`
+        p.small.text-secondary ระบบ Demo
+      table.table.table-bordered.table-sm(style="border-color: #dee2e6; font-size: 12px;")
+        thead.table-light
+          tr.text-center.align-middle
+            th(rowspan="2", style="width: 5%;") เลขที่
+            th.text-start(rowspan="2", style="width: 25%;") ชื่อ-นามสกุล
+            th(colspan=`${date_count.length}`) ข้อมูลการเช็คชื่อ
+            th(rowspan="2", style="width: 20%;") สรุป
+          tr.text-center
+            for dayAll in date_count
+              th(style="font-size: 10px;")=dayAll.check_date_thai
+        tbody
+          each result,index in getDataChecked
+            - var attend = 0;
+            - var missed = 0;
+            - var attendancePercentage;
+            tr.align-middle
+              td.text-center=result.number
+              td.text-start=`${result.title}${result.first_name} ${result.last_name}`
+              - var statusString = getDataChecked[index].statuses;
+              - var statusArray = statusString.split(", ");
+              - var notesString = getDataChecked[index].notes || "";
+              - var notesArray = notesString.split(",");
+              each dayAll,index2 in date_count
+                  td.text-center(style="padding: 4px; vertical-align: top;")
+                    if statusArray[index2] == 'มา'
+                      span(style="color: green; font-weight: bold;") /
+                    else if statusArray[index2] == 'ขาด'
+                      span(style="color: red; font-weight: bold;") X
+                    else
+                      span= statusArray[index2]
+                    //- Show note if it exists and is not empty
+                    - var currentNote = notesArray[index2] ? notesArray[index2].trim() : '';
+                    if currentNote && currentNote !== '' && currentNote !== 'null'
+                      br
+                      small(style="color: #666; font-size: 9px;")= `(${currentNote})`
+              each dayAll,index3 in date_count
+                if statusArray[index3] == "มา"
+                  - attend++
+                else
+                  - missed++
+                - attendancePercentage = Math.floor((attend / date_count.length) * 100);
+              td.text-center= `มา ${attend} / ขาด ${missed} (${attendancePercentage}%)`
+      .row.mt-5
+        .col-12.text-end
+          .d-inline-block.text-center
+            p.mb-1 ลงชื่อ .......................................................
+            p.mb-1= `(${username})`
+            p.mb-0= `ผู้สอนรายวิชา ${subject_details[0].subjects_name}`

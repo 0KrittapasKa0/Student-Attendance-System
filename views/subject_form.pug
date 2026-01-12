@@ -1,0 +1,230 @@
+doctype html
+html(lang="en")
+  include fragments/head.pug
+  body
+    include fragments/navbar.pug
+    .container.mt-4.mb-5
+      .row.justify-content-center
+        .col-12.col-lg-8
+          .card.border-0.shadow-lg.rounded-4
+            .card-header.bg-primary.text-white.py-3.rounded-top-4
+               h4.mb-0.fw-bold 
+                  i.bi.bi-plus-circle-dotted.me-2
+                  | เพิ่มรายวิชาใหม่ (Add New Subject)
+            .card-body.p-4.p-lg-5
+              form(action="/subjects/add", method="post", id="addSubjectForm")
+                
+                //- Section 1: Basic Info
+                h5.text-primary.fw-bold.mb-3
+                   i.bi.bi-book.me-2
+                   | ข้อมูลพื้นฐาน
+                .row.g-3.mb-4
+                  .col-12.col-md-4
+                    label.form-label.fw-bold.text-secondary(for="subjects_code") รหัสวิชา
+                    input.form-control.shadow-sm(type="text", name="subjects_code", placeholder="เช่น CS101", required)
+                  .col-12.col-md-8
+                    label.form-label.fw-bold.text-secondary(for="subjects_name") ชื่อวิชา
+                    input.form-control.shadow-sm(type="text", name="subjects_name", placeholder="เช่น การเขียนโปรแกรมเบื้องต้น", required)
+                  .col-12.col-md-6
+                    label.form-label.fw-bold.text-secondary(for="education_year") ปีการศึกษา
+                    select.form-select.shadow-sm(name="education_year", id="education_year", onchange="updateOptions()", required)
+                       if availableYears && availableYears.length > 0
+                         each year in availableYears
+                           option(value=year, selected=(year==selectedYear))= year
+                       else
+                         option(value="") ไม่พบข้อมูลปีการศึกษา
+
+                hr.text-muted.opacity-25
+
+                //- Section 2: Class Details
+                h5.text-primary.fw-bold.mb-3
+                   i.bi.bi-people.me-2
+                   | ข้อมูลการเรียนการสอน
+                .row.g-3.mb-4
+                  .col-12.col-md-4
+                    label.form-label.fw-bold.text-secondary(for="education_level") ระดับชั้น
+                    select.form-select.shadow-sm(name="education_level", id="education_level", required)
+                      option(value="0") -- เลือกระดับชั้น --
+                      if educationLevels
+                        each level in educationLevels
+                           option(value=level)= level
+                  .col-12.col-md-4
+                     label.form-label.fw-bold.text-secondary(for="department") แผนก/สาขา
+                     select.form-select.shadow-sm(name="department", id="department", required)
+                       option(value="0") -- เลือกแผนก --
+                       if departments
+                         each dept in departments
+                            option(value=dept)= dept
+                  .col-12.col-md-4
+                     label.form-label.fw-bold.text-secondary(for="room") ห้องเรียน
+                     select.form-select.shadow-sm(name="room", id="room", required)
+                       option(value="0") -- เลือกห้อง --
+                       if rooms
+                         each room in rooms
+                            option(value=room)= room
+                
+                hr.text-muted.opacity-25
+
+                //- Section 3: Schedule
+                h5.text-primary.fw-bold.mb-3
+                   i.bi.bi-calendar-range.me-2
+                   | ช่วงเวลาการสอน
+                .row.g-3.mb-4
+                  .col-12.col-md-6
+                    label.form-label.fw-bold.text-secondary(for="start_date") เริ่มต้น
+                    input.form-control.shadow-sm(type="date", name="start_date", required)
+                  .col-12.col-md-6
+                    label.form-label.fw-bold.text-secondary(for="end_date") สิ้นสุด
+                    input.form-control.shadow-sm(type="date", name="end_date", required)
+
+                //- Actions
+                .d-flex.justify-content-end.gap-2.mt-5
+                   a.btn.btn-outline-secondary.px-4(href="/dashboard") ยกเลิก
+                   button.btn.btn-primary.px-5.shadow(type="submit")
+                     i.bi.bi-save.me-2
+                     | บันทึกข้อมูล
+
+    include fragments/footer.pug
+
+    script.
+        // Update Options When Year Changes
+        function updateOptions() {
+             const year = document.getElementById('education_year').value;
+             window.location.href = `/subjects/add?year=${year}`;
+        }
+
+        // Update Department Options Based on Education Level
+        function updateDepartmentOptions() {
+            const year = document.getElementById('education_year').value;
+            const level = document.getElementById('education_level').value;
+            const deptSelect = document.getElementById('department');
+            const roomSelect = document.getElementById('room');
+
+            // Reset department and room dropdowns
+            deptSelect.innerHTML = '<option value="0">-- เลือกแผนก --</option>';
+            roomSelect.innerHTML = '<option value="0">-- เลือกห้อง --</option>';
+            roomSelect.disabled = true;
+
+            // Check if prerequisites are selected
+            if (!year || level === '0') {
+                deptSelect.disabled = true;
+                return;
+            }
+
+            // Enable and show loading state
+            deptSelect.disabled = false;
+            deptSelect.innerHTML = '<option value="0">กำลังโหลด...</option>';
+
+            // Fetch filtered departments from API
+            fetch(`/api/filtered-departments?year=${encodeURIComponent(year)}&level=${encodeURIComponent(level)}`)
+                .then(res => res.json())
+                .then(data => {
+                    deptSelect.innerHTML = '<option value="0">-- เลือกแผนก --</option>';
+                    
+                    if (data.departments && data.departments.length > 0) {
+                        data.departments.forEach(dept => {
+                            const option = document.createElement('option');
+                            option.value = dept;
+                            option.textContent = dept;
+                            deptSelect.appendChild(option);
+                        });
+                    } else {
+                        deptSelect.innerHTML = '<option value="0">ไม่พบแผนก</option>';
+                        deptSelect.disabled = true;
+                    }
+                })
+                .catch(err => {
+                    console.error('Error fetching departments:', err);
+                    deptSelect.innerHTML = '<option value="0">เกิดข้อผิดพลาด</option>';
+                    deptSelect.disabled = true;
+                });
+        }
+
+        // Update Room Options Based on Level and Department
+        function updateRoomOptions() {
+            const year = document.getElementById('education_year').value;
+            const level = document.getElementById('education_level').value;
+            const dept = document.getElementById('department').value;
+            const roomSelect = document.getElementById('room');
+
+            // Reset room dropdown
+            roomSelect.innerHTML = '<option value="0">-- เลือกห้อง --</option>';
+
+            // Check if all prerequisites are selected
+            if (!year || level === '0' || dept === '0') {
+                roomSelect.disabled = true;
+                return;
+            }
+
+            // Enable and show loading state
+            roomSelect.disabled = false;
+            roomSelect.innerHTML = '<option value="0">กำลังโหลด...</option>';
+
+            // Fetch filtered rooms from API
+            fetch(`/api/filtered-rooms?year=${encodeURIComponent(year)}&level=${encodeURIComponent(level)}&dept=${encodeURIComponent(dept)}`)
+                .then(res => res.json())
+                .then(data => {
+                    roomSelect.innerHTML = '<option value="0">-- เลือกห้อง --</option>';
+                    
+                    if (data.rooms && data.rooms.length > 0) {
+                        data.rooms.forEach(room => {
+                            const option = document.createElement('option');
+                            option.value = room;
+                            option.textContent = room;
+                            roomSelect.appendChild(option);
+                        });
+                    } else {
+                        roomSelect.innerHTML = '<option value="0">ไม่พบห้องเรียน</option>';
+                        roomSelect.disabled = true;
+                    }
+                })
+                .catch(err => {
+                    console.error('Error fetching rooms:', err);
+                    roomSelect.innerHTML = '<option value="0">เกิดข้อผิดพลาด</option>';
+                    roomSelect.disabled = true;
+                });
+        }
+
+        // Add Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const levelSelect = document.getElementById('education_level');
+            const deptSelect = document.getElementById('department');
+            const roomSelect = document.getElementById('room');
+
+            // Initially disable department and room dropdowns
+            deptSelect.disabled = true;
+            roomSelect.disabled = true;
+
+            // Cascading filters:
+            // Level changes → Update departments AND reset room
+            levelSelect.addEventListener('change', function() {
+                updateDepartmentOptions();
+            });
+
+            // Department changes → Update rooms
+            deptSelect.addEventListener('change', function() {
+                updateRoomOptions();
+            });
+        });
+
+        // Form Submission Validation (SweetAlert2)
+        document.getElementById('addSubjectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const level = document.getElementById('education_level').value;
+            const dept = document.getElementById('department').value;
+            const room = document.getElementById('room').value;
+
+            if (level === '0' || dept === '0' || room === '0') {
+                 Swal.fire({
+                    icon: 'warning',
+                    title: 'ข้อมูลไม่ครบถ้วน',
+                    text: 'กรุณาเลือก ระดับชั้น, แผนก และห้องเรียน ให้ครบถ้วน',
+                    confirmButtonColor: '#ffc107'
+                 });
+                 return;
+            }
+
+            // Submit if valid
+            this.submit();
+        });
+

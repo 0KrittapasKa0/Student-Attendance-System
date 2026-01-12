@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+  include fragments/head.pug
+  body
+    include fragments/navbar.pug
+    .container.bg-white.mt-4.p-5.rounded-4.shadow-sm
+      h3.text-center.fw-bold.text-secondary.mb-4
+        i.bi.bi-file-earmark-text.me-2
+        | ฟอร์มขอรายงานการเช็คชื่อ
+      form.mx-auto(action="/report", method="get", style="max-width: 800px;")
+        .row.g-3.justify-content-center.align-items-end
+          .col-12.col-md-5
+            label.form-label.text-secondary(for="sequence") รายวิชาที่สอน
+            select.form-select.shadow-sm(name="sequence", id="sequence", required)
+              option(value="0", selected) -- เลือกรายวิชา --
+              for result of resultsObj
+                option(value=`${result.subjects_sequence}`)=`รหัสวิชา ${result.subjects_code} ${result.subjects_name} ${result.education_level}/${result.room} ${result.department} ${result.education_year}`
+          .col-12.col-md-3
+            label.form-label.text-secondary(for="type_export") ประเภทการส่งออก
+            select.form-select.shadow-sm(name="type_export", id="type_export", required)
+              option(value="0", selected) -- เลือกประเภท --
+              option(value="pdf") PDF
+              option(value="excel") Excel
+          .col-12.col-md-auto
+            button.btn.btn-warning.shadow-sm.text-dark.fw-bold.px-4(type="submit")
+               i.bi.bi-cloud-download.me-2
+               | ส่งออกข้อมูล
+    include fragments/footer.pug

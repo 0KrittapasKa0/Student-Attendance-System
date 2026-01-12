@@ -1,0 +1,90 @@
+doctype html
+html(lang="en")
+  include ../fragments/head.pug
+  body
+    include ../fragments/navbar.pug
+    .container.mt-4.mb-5
+      .row.justify-content-center
+        .col-12.col-lg-8
+          .card.border-0.shadow-lg.rounded-4
+            .card-header.bg-primary.text-white.py-3.rounded-top-4
+               h4.mb-0.fw-bold 
+                  if user
+                    i.bi.bi-pencil-square.me-2
+                    | แก้ไขข้อมูลผู้ใช้งาน (Edit User)
+                  else
+                    i.bi.bi-person-plus-fill.me-2
+                    | เพิ่มผู้ใช้งานใหม่ (Add New User)
+            .card-body.p-4.p-lg-5
+              form(action= user ? "/admin/users/edit" : "/admin/users/add", method="post", id="userForm")
+                if user
+                   input(type="hidden", name="id", value=user.id)
+
+                //- Section 1: Account Info
+                h5.text-primary.fw-bold.mb-3
+                   i.bi.bi-shield-lock.me-2
+                   | ข้อมูลบัญชี (Account)
+                .row.g-3.mb-4
+                  .col-12.col-md-6
+                    label.form-label.fw-bold.text-secondary(for="username") ชื่อผู้ใช้งาน (Username)
+                    input.form-control.shadow-sm(type="text", name="username", value=user ? user.username : "", required, readonly=!!user)
+                    if user
+                      small.text-muted * ไม่สามารถแก้ไขชื่อผู้ใช้งานได้
+                  .col-12.col-md-6
+                    label.form-label.fw-bold.text-secondary(for="password") รหัสผ่าน (Password)
+                    input.form-control.shadow-sm(type="password", name="password", placeholder=user ? "เว้นว่างถ้าไม่ต้องการเปลี่ยน" : "กำหนดรหัสผ่าน", required=!user)
+                
+                hr.text-muted.opacity-25
+
+                //- Section 2: Personal Details
+                h5.text-primary.fw-bold.mb-3
+                   i.bi.bi-person-vcard.me-2
+                   | ข้อมูลส่วนตัว (Personal Details)
+                .row.g-3.mb-4
+                  .col-12.col-md-2
+                    label.form-label.fw-bold.text-secondary(for="title") คำนำหน้า
+                    select.form-select.shadow-sm(name="title", required)
+                       option(value="นาย", selected=(user && user.title == 'นาย')) นาย
+                       option(value="นาง", selected=(user && user.title == 'นาง')) นาง
+                       option(value="นางสาว", selected=(user && user.title == 'นางสาว')) นางสาว
+                       option(value="ดร.", selected=(user && user.title == 'ดร.')) ดร.
+                       option(value="ผศ.", selected=(user && user.title == 'ผศ.')) ผศ.
+                  .col-12.col-md-5
+                     label.form-label.fw-bold.text-secondary(for="first_name") ชื่อจริง
+                     input.form-control.shadow-sm(type="text", name="first_name", value=user ? user.first_name : "", required)
+                  .col-12.col-md-5
+                     label.form-label.fw-bold.text-secondary(for="last_name") นามสกุล
+                     input.form-control.shadow-sm(type="text", name="last_name", value=user ? user.last_name : "", required)
+                  .col-12.col-md-6
+                     label.form-label.fw-bold.text-secondary(for="position") ตำแหน่ง
+                     input.form-control.shadow-sm(type="text", name="position", value=user ? user.position : "อาจารย์", required)
+
+                hr.text-muted.opacity-25
+
+                //- Section 3: Permissions
+                h5.text-primary.fw-bold.mb-3
+                   i.bi.bi-key.me-2
+                   | สิทธิ์การใช้งาน (Role)
+                .row.g-3.mb-4
+                   .col-12
+                      .form-check.mb-2
+                         input.form-check-input(type="radio", name="role", id="role_admin", value="admin", checked=(!user || user.role == 'admin'))
+                         label.form-check-label(for="role_admin")
+                            strong ผู้ใช้งานทั่วไป (Admin/Instructor)
+                            br
+                            small.text-muted จัดการรายวิชาและเช็คชื่อได้ แต่เข้าถึงเมนูผู้ดูแลระบบไม่ได้
+                      .form-check
+                         input.form-check-input(type="radio", name="role", id="role_super", value="super_admin", checked=(user && user.role == 'super_admin'))
+                         label.form-check-label(for="role_super")
+                            strong ผู้ดูแลระบบสูงสุด (Super Admin)
+                            br
+                            small.text-muted เข้าถึงได้ทุกเมนู รวมถึงการจัดการผู้ใช้งาน
+
+                //- Actions
+                .d-flex.justify-content-end.gap-2.mt-5
+                   a.btn.btn-outline-secondary.px-4(href="/admin/users") ยกเลิก
+                   button.btn.btn-primary.px-5.shadow(type="submit")
+                     i.bi.bi-save.me-2
+                     | บันทึกข้อมูล
+
+    include ../fragments/footer.pug

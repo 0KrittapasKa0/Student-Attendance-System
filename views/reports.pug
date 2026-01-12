@@ -1,0 +1,44 @@
+doctype html
+html(lang="en")
+  include fragments/head.pug
+  body
+    include fragments/navbar.pug
+    .container.mt-4
+      .d-flex.justify-content-between.align-items-center.mb-4
+        div
+          h2.text-primary.fw-bold
+            i.bi.bi-cloud-download-fill.me-2
+            | รายงานและสถิติ (Reports & Statistics)
+          p.text-muted ดาวน์โหลดรายงานการเช็คชื่อในรูปแบบไฟล์เอกสาร
+      
+      .row.g-4
+        if resultsObj.length > 0
+          each result in resultsObj
+            .col-12.col-md-6.col-lg-4
+              .card.border-0.shadow-sm.h-100.rounded-4
+                .card-body.p-4.d-flex.flex-column
+                  .d-flex.align-items-start.justify-content-between.mb-3
+                    .bg-primary.bg-opacity-10.p-3.rounded-circle
+                      i.bi.bi-journal-check.text-primary.fs-4
+                    span.badge.bg-light.text-dark.border= `${result.education_level}/${result.room}`
+
+                  h5.card-title.fw-bold.text-dark.mb-1= result.subjects_name
+                  p.text-muted.small.mb-3= `รหัสวิชา: ${result.subjects_code} | สาขา: ${result.department}`
+                  
+                  .mt-auto
+                    hr.text-muted.opacity-25
+                    p.small.text-muted.mb-2 เลือกรูปแบบไฟล์ที่ต้องการ:
+                    .d-flex.gap-2
+                      a.btn.btn-outline-danger.w-100(href=`/report?sequence=${result.subjects_sequence}&type_export=pdf`, target="_blank")
+                        i.bi.bi-file-earmark-pdf.me-2
+                        | PDF
+                      a.btn.btn-outline-success.w-100(href=`/report?sequence=${result.subjects_sequence}&type_export=excel`, target="_blank")
+                        i.bi.bi-file-earmark-excel.me-2
+                        | Excel
+        else
+           .col-12.text-center.py-5
+              img.mb-3.opacity-50(src="/images/logo.webp", alt="No Data", width="80")
+              h5.text-muted ไม่พบข้อมูลรายวิชา
+              p.text-muted กรุณาเพิ่มรายวิชาและทำการเช็คชื่อก่อนดาวน์โหลดรายงาน
+
+    include fragments/footer.pug

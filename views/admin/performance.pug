@@ -1,0 +1,76 @@
+doctype html
+html(lang="en")
+  include ../fragments/head.pug
+  body
+    include ../fragments/navbar.pug
+    .container.bg-white.mt-4.p-4.rounded-4.shadow-sm
+      .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.pb-3
+        div
+          h3.text-primary.fw-bold
+            i.bi.bi-activity.me-2
+            | ประสิทธิภาพและดูแลระบบ (System Performance)
+          p.text-muted ข้อมูลเชิงลึกของเซิร์ฟเวอร์และการตั้งค่าการเชื่อมต่อ
+
+        a.btn.btn-outline-secondary(href="/admin/dashboard")
+           i.bi.bi-arrow-left.me-2
+           | กลับสู่แผงควบคุม
+
+      .row.g-4
+        //- Server Stats Column
+        .col-12.col-lg-6
+          .card.border-0.shadow-sm.h-100.rounded-4
+             .card-header.bg-success.text-white.py-3.rounded-top-4
+                h5.mb-0
+                   i.bi.bi-hdd-network.me-2
+                   | สถานะเซิร์ฟเวอร์ (Server Health)
+             .card-body
+                ul.list-group.list-group-flush
+                   li.list-group-item.d-flex.justify-content-between.align-items-center.py-3
+                      span.text-muted Uptime
+                      span.fw-bold= stats.uptime
+                   li.list-group-item.d-flex.justify-content-between.align-items-center.py-3
+                      span.text-muted RSS Memory
+                      span.fw-bold= stats.rss
+                   li.list-group-item.d-flex.justify-content-between.align-items-center.py-3
+                      span.text-muted Heap Total
+                      span.fw-bold= stats.heapTotal
+                   li.list-group-item.d-flex.justify-content-between.align-items-center.py-3
+                      span.text-muted Heap Used
+                      span.fw-bold= stats.heapUsed
+                
+                .alert.alert-info.mt-4.d-flex(role="alert")
+                   i.bi.bi-info-circle-fill.me-3.fs-4
+                   div
+                      strong ระบบทำงานปกติ
+                      br
+                      | การใช้ทรัพยากรอยู่ในเกณฑ์ที่เหมาะสม (Mock Status)
+
+        //- DB Configuration Column
+        .col-12.col-lg-6
+          .card.border-0.shadow-sm.h-100.rounded-4
+             .card-header.bg-warning.text-white.py-3.rounded-top-4
+                h5.mb-0
+                   i.bi.bi-database-gear.me-2
+                   | เชื่อมต่อฐานข้อมูล (Database Connection)
+             .card-body
+                form(action="/admin/performance/update_db", method="post")
+                   .mb-3
+                      label.form-label.text-secondary(for="host") Hostname
+                      input.form-control.shadow-sm(type="text", name="host", value=dbConfig.host)
+                   .mb-3
+                      label.form-label.text-secondary(for="user") Username
+                      input.form-control.shadow-sm(type="text", name="user", value=dbConfig.user)
+                   .mb-3
+                      label.form-label.text-secondary(for="password") Password
+                      input.form-control.shadow-sm(type="password", name="password", placeholder="********")
+                   .mb-3
+                      label.form-label.text-secondary(for="db1") System Database Name
+                      input.form-control.shadow-sm(type="text", name="db1", value=dbConfig.database1)
+                   .mb-3
+                      label.form-label.text-secondary(for="db2") Student Database Name
+                      input.form-control.shadow-sm(type="text", name="db2", value=dbConfig.database2)
+                   
+                   .d-grid
+                      input.btn.btn-primary.shadow-sm(type="submit", value="บันทึกและรีสตาร์ทการเชื่อมต่อ")
+
+    include ../fragments/footer.pug

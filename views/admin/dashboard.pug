@@ -1,0 +1,75 @@
+doctype html
+html(lang="en")
+  include ../fragments/head.pug
+  body
+    include ../fragments/navbar.pug
+    .container.mt-4
+      .d-flex.justify-content-between.align-items-center.mb-4
+        div
+          h2.text-primary.fw-bold
+            i.bi.bi-speedometer2.me-2
+            | แผงควบคุมผู้ดูแลระบบ (Super Admin Dashboard)
+          p.text-muted จัดการภาพรวมของระบบและผู้ใช้งาน
+        
+        .d-flex.gap-2
+          a.btn.btn-outline-primary(href="/admin/users")
+            i.bi.bi-people-fill.me-2
+            | จัดการผู้ใช้งาน
+          a.btn.btn-outline-success(href="/admin/performance")
+            i.bi.bi-activity.me-2
+            | ประสิทธิภาพระบบ
+
+      .row.g-4
+        //- Card 1: Total Users
+        .col-12.col-md-6.col-lg-3
+          .card.border-0.shadow-sm.h-100.rounded-4
+            .card-body.d-flex.align-items-center
+              .bg-primary.bg-opacity-10.p-3.rounded-circle.me-3
+                i.bi.bi-person-badge.text-primary.fs-3
+              div
+                h6.text-muted.mb-1 ผู้ใช้งานทั้งหมด
+                h3.fw-bold.mb-0= stats.admins
+        
+        //- Card 2: Total Subjects
+        .col-12.col-md-6.col-lg-3
+          .card.border-0.shadow-sm.h-100.rounded-4
+            .card-body.d-flex.align-items-center
+              .bg-success.bg-opacity-10.p-3.rounded-circle.me-3
+                i.bi.bi-book.text-success.fs-3
+              div
+                h6.text-muted.mb-1 รายวิชาทั้งหมด
+                h3.fw-bold.mb-0= stats.subjects
+
+        //- Card 3: Database Status
+        .col-12.col-md-6.col-lg-3
+          .card.border-0.shadow-sm.h-100.rounded-4
+            .card-body.d-flex.align-items-center
+              .bg-info.bg-opacity-10.p-3.rounded-circle.me-3
+                i.bi.bi-database-check.text-info.fs-3
+              div
+                h6.text-muted.mb-1 สถานะฐานข้อมูล
+                h4.fw-bold.mb-0.text-success= stats.dbStatus
+
+        //- Card 4: System Memory
+        .col-12.col-md-6.col-lg-3
+          .card.border-0.shadow-sm.h-100.rounded-4
+            .card-body.d-flex.align-items-center
+              .bg-warning.bg-opacity-10.p-3.rounded-circle.me-3
+                i.bi.bi-cpu.text-warning.fs-3
+              div
+                h6.text-muted.mb-1 การใช้หน่วยความจำ
+                h4.fw-bold.mb-0= stats.memory
+
+      //- Recent Activity or additional charts could go here
+      .row.mt-4
+        .col-12
+           .card.border-0.shadow-sm.rounded-4
+              .card-header.bg-white.py-3
+                 h5.mb-0.fw-bold สถานะเซิร์ฟเวอร์
+              .card-body
+                 p.mb-1
+                   strong Uptime: 
+                   span= stats.uptime
+                 p.mb-0.text-muted *หน้านี้แสดงข้อมูลตามเวลาจริงของเซิร์ฟเวอร์
+                 
+    include ../fragments/footer.pug

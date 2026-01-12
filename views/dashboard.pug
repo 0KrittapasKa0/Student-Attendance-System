@@ -1,0 +1,210 @@
+doctype html
+html(lang="en")
+  include fragments/head.pug
+  body
+    include fragments/navbar.pug
+    .row.justify-content-center.align-items-start.mx-lg-5
+      //- Filter Section
+      .col-12.col-lg-3.mb-4.mb-lg-0
+        .container.bg-white.p-4.rounded-4.shadow-sm.d-flex.flex-column.sticky-top(style="top: 20px; z-index: 900;")
+          h5.mb-3.text-primary.border-bottom.pb-2.d-flex.align-items-center
+             i.bi.bi-funnel-fill.me-2
+             | กรองข้อมูลรายวิชา
+          form(action="", method="get")
+            .mb-3
+              label.form-label.text-secondary.fw-bold(for="subjects_name") คำค้นหา (ชื่อวิชา)
+              .input-group
+                span.input-group-text.bg-light.border-end-0
+                  i.bi.bi-search.text-muted
+                input.form-control.shadow-sm.border-start-0(type="text", name="subjects_name", id="subjects_name", list="subjectList", placeholder="พิมพ์ชื่อวิชา...")
+              datalist#subjectList
+                 if allSubjectNames
+                   each name in allSubjectNames
+                     option(value=name)
+            .mb-3
+              label.form-label.text-secondary.fw-bold(for="education_year") ปีการศึกษา
+              select.form-select.shadow-sm(name="education_year", id="education_year", onchange="updateFilters()")
+                option(value="") -- ทั้งหมด --
+                if educationYears && educationYears.length > 0
+                  each year in educationYears
+                    option(value=year, selected=(year == selectedYear))= year
+                else
+                  option(value="") ไม่พบปีการศึกษา
+            .mb-3
+              label.form-label.text-secondary.fw-bold(for="education_level") ระดับชั้น
+              select.form-select.shadow-sm(name="education_level", id="education_level")
+                option(value="0", selected) -- ทั้งหมด --
+                if educationLevels && educationLevels.length > 0
+                   each level in educationLevels
+                     option(value=level)= level
+                else
+                   option(value="") ไม่พบข้อมูล
+            .mb-3
+              label.form-label.text-secondary.fw-bold(for="department") แผนก/สาขา
+              select#department.form-select.shadow-sm(name="department")
+                option(value="0", selected) -- ทั้งหมด --
+                if departments && departments.length > 0
+                   each dept in departments
+                     option(value=dept)= dept
+                else
+                   option(value="") ไม่พบข้อมูล
+            .mb-3
+              label.form-label.text-secondary.fw-bold(for="room") ห้องเรียน
+              select.form-select.shadow-sm(name="room", id="room")
+                option(value="", selected) -- ทั้งหมด --
+                if rooms && rooms.length > 0
+                  each r in rooms
+                    option(value=r)= r
+                else
+                  option(value="") ไม่พบข้อมูล
+            .mb-3
+              label.form-label.text-secondary.fw-bold(for="status") สถานะรายวิชา
+              select.form-select.shadow-sm(name="status", id="status")
+                option(value="0", selected) -- ทั้งหมด --
+                option(value="เปิดการสอน") เปิดการสอน
+                option(value="ปิดการสอน") ปิดการสอน
+            .d-grid.mt-4.gap-2
+              button.btn.btn-primary.shadow-sm(type="submit")
+                i.bi.bi-search.me-2
+                | ค้นหา
+              a.btn.btn-outline-secondary(href="/dashboard") ล้างค่าการค้นหา
+      
+      script.
+        function updateFilters() {
+            const year = document.getElementById('education_year').value;
+            const levelSelect = document.getElementById('education_level');
+            const deptSelect = document.getElementById('department');
+            const roomSelect = document.getElementById('room');
+
+            // Reset options
+            const resetSelect = (sel) => { sel.innerHTML = '<option value="0" selected>-- ทั้งหมด --</option>'; };
+            resetSelect(levelSelect);
+            resetSelect(deptSelect);
+            resetSelect(roomSelect);
+
+            if (!year) return;
+
+            fetch(`/api/year-options?year=${year}`)
+                .then(res => res.json())
+                .then(data => {
+                    const addOption = (sel, val) => {
+                        const opt = document.createElement('option');
+                        opt.value = val;
+                        opt.textContent = val;
+                        sel.appendChild(opt);
+                    };
+
+                    if (data.levels && data.levels.length > 0) {
+                        data.levels.forEach(l => addOption(levelSelect, l));
+                    } else {
+                        levelSelect.innerHTML = '<option value="">ไม่พบข้อมูล</option>';
+                    }
+
+                    if (data.departments && data.departments.length > 0) {
+                        data.departments.forEach(d => addOption(deptSelect, d));
+                    } else {
+                        deptSelect.innerHTML = '<option value="">ไม่พบข้อมูล</option>';
+                    }
+
+                    if (data.rooms && data.rooms.length > 0) {
+                        data.rooms.forEach(r => addOption(roomSelect, r));
+                    } else {
+                         roomSelect.innerHTML = '<option value="">ไม่พบข้อมูล</option>';
+                    }
+                })
+                .catch(err => console.error(err));
+        }
+
+      //- Content Section
+      .col-12.col-lg-9
+        .container.bg-white.p-4.rounded-4.shadow-sm
+          .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.pb-3
+            div
+              h4.mb-1.text-primary.fw-bold รายวิชาของคุณ (My Subjects)
+              p.mb-0.text-muted จัดการรายวิชาและการเช็คชื่อของคุณ
+            a.btn.btn-success.shadow-sm.rounded-pill.px-4(href="/subjects/add") 
+              i.bi.bi-plus-lg.me-2
+              | เพิ่มรายวิชาใหม่
+          
+          if resultsObj.length > 0
+            .table-responsive
+              table.table.table-hover.align-middle#reportingTable
+                thead.bg-light
+                  tr.text-nowrap
+                    th.py-3.ps-3 รายวิชา
+                    th.py-3 ระดับชั้น/ห้อง
+                    th.py-3 สาขา
+                    th.py-3.text-center นักเรียน
+                    th.py-3 สถานะ
+                    th.py-3.text-center ดำเนินการ
+                tbody
+                  for result of resultsObj
+                    tr.text-nowrap
+                      td.ps-3
+                        div.fw-bold.text-dark= result.subjects_code
+                        div.text-muted.small= result.subjects_name
+                      td
+                        span.badge.bg-info.bg-opacity-10.text-info.rounded.px-2.py-1
+                          i.bi.bi-mortarboard-fill.me-1
+                          | #{result.education_level}/#{result.room}
+                      td= result.department
+                      td.text-center
+                         span.fw-bold= result.number_students 
+                         span.text-muted.small.ms-1 คน
+                      td
+                        if result.status == 'เปิดการสอน'
+                          span.badge.bg-success.rounded-pill.px-3
+                             i.bi.bi-check-circle-fill.me-1
+                             | เปิดการสอน
+                        else
+                          span.badge.bg-secondary.rounded-pill.px-3
+                             i.bi.bi-x-circle-fill.me-1
+                             | ปิดการสอน
+                      td.text-center
+                        .btn-group.shadow-sm(role="group")
+                          a.btn.btn-sm.btn-outline-primary(href=`./student_check/?sequence=${result.subjects_sequence }`, title="เช็คชื่อ", class=(result.status == 'ปิดการสอน' ? 'disabled' : ''))
+                             i.bi.bi-calendar-check.me-1
+                             | เช็คชื่อ
+                          a.btn.btn-sm.btn-outline-warning(href=`./subject_details/?sequence=${result.subjects_sequence }`, title="รายละเอียด")
+                             i.bi.bi-info-circle
+                          button.btn.btn-sm.btn-outline-danger.delete-subject-btn(data-href=`/dashboard/delete?subjects_sequence=${result.subjects_sequence }`, title="ลบรายวิชา")
+                             i.bi.bi-trash
+
+            .d-flex.justify-content-center.mt-3.text-muted.small
+               | แสดงทั้งหมด #{resultsObj.length} รายวิชา
+          else
+            //- Empty State
+            .text-center.py-5
+              img.mb-3.opacity-50(src="/images/logo.webp", alt="No Data", width="80")
+              h5.text-muted ไม่พบรายวิชา
+              p.text-muted.mb-4 ลองปรับตัวกรองค้นหา หรือเพิ่มรายวิชาใหม่
+              a.btn.btn-outline-primary.rounded-pill(href="/subjects/add")
+                 i.bi.bi-plus-circle.me-2
+                 | เริ่มต้นเพิ่มรายวิชา
+
+    include fragments/footer.pug
+    
+    script(src="/js/dataTablesConfig.js")
+    script.
+      // SweetAlert2 for Delete Confirmation
+      document.querySelectorAll('.delete-subject-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const href = this.getAttribute('data-href');
+          
+          Swal.fire({
+            title: 'ลบรายวิชานี้?',
+            text: "ข้อมูลการเช็คชื่อทั้งหมดของวิชานี้จะถูกลบด้วย และไม่สามารถกู้คืนได้!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'ยืนยันลบ',
+            cancelButtonText: 'ยกเลิก'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = href;
+            }
+          })
+        });
+      });

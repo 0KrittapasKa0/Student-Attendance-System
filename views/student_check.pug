@@ -1,0 +1,51 @@
+doctype html
+html(lang="en")
+  include fragments/head.pug
+  body
+    include fragments/navbar.pug
+    .container.bg-white.mt-4.p-4.rounded-4.shadow-sm
+      .d-flex.justify-content-between.align-items-start
+        div
+          h3.text-primary.fw-bold.mb-1=`เช็คชื่อการเข้าเรียน วิชา${resultsObj[0].subjects_name}`
+          h5.text-secondary=`รหัสวิชา ${resultsObj[0].subjects_code} | ระดับชั้น ${resultsObj[0].education_level}/${resultsObj[0].room} ${resultsObj[0].department}`
+        .text-end
+          span.badge.bg-info.text-dark.fs-6=date
+      hr.my-4
+      h5.mb-3.text-secondary
+        i.bi.bi-people-fill.me-2
+        | รายชื่อนักเรียน นักศึกษา
+      form(action="/student_check", method="post")
+        input(type="number", name="student_id_number_start" id="student_id_number_start", value=`${studentsObj[0].student_id_number}`, hidden)
+        input(type="number", name="subjects_sequence" id="subjects_sequence", value=`${sequence}`, hidden)
+        input(type="number", name="number_students" id="number_students", value=`${number_students}`, hidden)
+        .table-responsive
+          table.table.table-hover.align-middle.border-light
+            thead.table-light
+              tr.text-nowrap
+                th.py-3(scope="col") เลขประจำตัว
+                th.py-3 เลขที่
+                th.py-3 ชื่อ
+                th.py-3 นามสกุล
+                th.py-3.text-center(colspan="2", style="width: 200px;") การเช็คเข้าเรียน
+                th.py-3 หมายเหตุ
+            tbody
+            for student of studentsObj
+              tr.text-nowrap
+                td=student.student_id_number
+                td=student.number
+                td=`${student.title}${student.first_name}`
+                td=student.last_name
+                td.text-end
+                  .form-check.form-check-inline
+                    input.form-check-input(type="radio", name=`check_${student.number}`, id=`check_${student.number}_1`, value="มา", checked)
+                    label.form-check-label.text-success(for=`check_${student.number}_1`) มา
+                td.text-start
+                  .form-check.form-check-inline
+                    input.form-check-input(type="radio", name=`check_${student.number}`, id=`check_${student.number}_2`, value="ขาด")
+                    label.form-check-label.text-danger(for=`check_${student.number}_2`) ขาด
+                td
+                  input.form-control.form-control-sm.shadow-sm(type="text", name=`note_${student.number}`, id=`note_${student.number}`, placeholder="ระบุเหตุผล (ถ้ามี)")
+          .d-flex.justify-content-end.justify-content-lg-center.mt-4
+             a.btn.btn-secondary.me-2.shadow-sm(href="/dashboard") ย้อนกลับ
+             input.btn.btn-success.px-5.shadow-sm(type="submit", value="บันทึกการเช็คชื่อ")
+    include fragments/footer.pug

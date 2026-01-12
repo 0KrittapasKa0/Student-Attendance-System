@@ -1,0 +1,85 @@
+doctype html
+html(lang="en")
+  include ../fragments/head.pug
+  body
+    include ../fragments/navbar.pug
+    .container.mt-4.mb-5
+      .d-flex.justify-content-between.align-items-center.mb-4
+        div
+          h2.text-primary.fw-bold
+            i.bi.bi-people-fill.me-2
+            | จัดการผู้ใช้งาน (User Management)
+          p.text-muted.mb-0 รายชื่อผู้ดูแลระบบและอาจารย์ทั้งหมดในระบบ
+        
+        a.btn.btn-primary.shadow.px-4.rounded-pill(href="/admin/users/add")
+           i.bi.bi-person-plus-fill.me-2
+           | เพิ่มผู้ใช้งานใหม่
+
+      .card.border-0.shadow-lg.rounded-4.overflow-hidden
+        .card-body.p-0
+          .table-responsive
+            table.table.table-hover.align-middle.mb-0
+              thead.bg-light
+                tr
+                  th.py-4.ps-4.text-secondary.fw-bold #
+                  th.py-4.text-secondary.fw-bold ชื่อผู้ใช้งาน (Username)
+                  th.py-4.text-secondary.fw-bold ชื่อ-นามสกุล
+                  th.py-4.text-secondary.fw-bold ตำแหน่ง
+                  th.py-4.text-secondary.fw-bold สิทธิ์ (Role)
+                  th.py-4.text-end.pe-4.text-secondary.fw-bold จัดการ
+              tbody
+                if users.length > 0
+                  each user, index in users
+                    tr
+                      td.ps-4.fw-bold.text-secondary= index + 1
+                      td
+                        span.fw-bold.text-dark= user.username
+                      td.text-secondary= `${user.title}${user.first_name} ${user.last_name}`
+                      td
+                        span.badge.bg-secondary.bg-opacity-10.text-secondary.rounded-pill.px-3= user.position
+                      td
+                        if user.role == 'super_admin'
+                          span.badge.bg-primary.bg-gradient.rounded-pill.px-3.shadow-sm Super Admin
+                        else
+                          span.badge.bg-info.bg-gradient.text-dark.rounded-pill.px-3 Instructor
+                      td.text-end.pe-4
+                        .btn-group.shadow-sm
+                          a.btn.btn-sm.btn-outline-primary(href=`/admin/users/edit?id=${user.id}`, title="แก้ไข")
+                            i.bi.bi-pencil-fill
+                          if user.role != 'super_admin' && user.id != current_admin_id
+                             button.btn.btn-sm.btn-outline-danger.delete-user-btn(data-href=`/admin/users/delete?id=${user.id}`, title="ลบ")
+                               i.bi.bi-trash-fill
+                          else 
+                             button.btn.btn-sm.btn-outline-secondary(disabled)
+                               i.bi.bi-lock-fill
+                else
+                  tr
+                    td.text-center.py-5.text-muted(colspan="6") 
+                       i.bi.bi-inbox.display-4.d-block.mb-3.opacity-25
+                       | ไม่พบข้อมูลผู้ใช้งาน
+
+    include ../fragments/footer.pug
+
+    script.
+      // SweetAlert2 for Delete Confirmation
+      document.querySelectorAll('.delete-user-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const href = this.getAttribute('data-href');
+          
+          Swal.fire({
+            title: 'ยืนยันการลบ?',
+            text: "คุณต้องการลบผู้ใช้งานนี้ใช่หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'ใช่, ลบเลย',
+            cancelButtonText: 'ยกเลิก'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = href;
+            }
+          })
+        });
+      });
