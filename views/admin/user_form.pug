@@ -20,7 +20,7 @@ html(lang="en")
                 if user
                    input(type="hidden", name="id", value=user.id)
 
-                //- Section 1: Account Info
+                //- ส่วนที่ 1: ข้อมูลบัญชี
                 h5.text-primary.fw-bold.mb-3
                    i.bi.bi-shield-lock.me-2
                    | ข้อมูลบัญชี (Account)
@@ -36,7 +36,7 @@ html(lang="en")
                 
                 hr.text-muted.opacity-25
 
-                //- Section 2: Personal Details
+                //- ส่วนที่ 2: ข้อมูลส่วนตัว
                 h5.text-primary.fw-bold.mb-3
                    i.bi.bi-person-vcard.me-2
                    | ข้อมูลส่วนตัว (Personal Details)
@@ -61,7 +61,7 @@ html(lang="en")
 
                 hr.text-muted.opacity-25
 
-                //- Section 3: Permissions
+                //- ส่วนที่ 3: สิทธิ์การใช้งาน
                 h5.text-primary.fw-bold.mb-3
                    i.bi.bi-key.me-2
                    | สิทธิ์การใช้งาน (Role)
@@ -80,7 +80,7 @@ html(lang="en")
                             br
                             small.text-muted เข้าถึงได้ทุกเมนู รวมถึงการจัดการผู้ใช้งาน
 
-                //- Actions
+                //- ปุ่มดำเนินการ
                 .d-flex.justify-content-end.gap-2.mt-5
                    a.btn.btn-outline-secondary.px-4(href="/admin/users") ยกเลิก
                    button.btn.btn-primary.px-5.shadow(type="submit")

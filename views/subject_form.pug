@@ -14,7 +14,7 @@ html(lang="en")
             .card-body.p-4.p-lg-5
               form(action="/subjects/add", method="post", id="addSubjectForm")
                 
-                //- Section 1: Basic Info
+                //- ส่วนที่ 1: ข้อมูลพื้นฐาน
                 h5.text-primary.fw-bold.mb-3
                    i.bi.bi-book.me-2
                    | ข้อมูลพื้นฐาน
@@ -36,7 +36,7 @@ html(lang="en")
 
                 hr.text-muted.opacity-25
 
-                //- Section 2: Class Details
+                //- ส่วนที่ 2: รายละเอียดชั้นเรียน
                 h5.text-primary.fw-bold.mb-3
                    i.bi.bi-people.me-2
                    | ข้อมูลการเรียนการสอน
@@ -65,7 +65,7 @@ html(lang="en")
                 
                 hr.text-muted.opacity-25
 
-                //- Section 3: Schedule
+                //- ส่วนที่ 3: ตารางเวลา
                 h5.text-primary.fw-bold.mb-3
                    i.bi.bi-calendar-range.me-2
                    | ช่วงเวลาการสอน
@@ -77,7 +77,7 @@ html(lang="en")
                     label.form-label.fw-bold.text-secondary(for="end_date") สิ้นสุด
                     input.form-control.shadow-sm(type="date", name="end_date", required)
 
-                //- Actions
+                //- ปุ่มดำเนินการ
                 .d-flex.justify-content-end.gap-2.mt-5
                    a.btn.btn-outline-secondary.px-4(href="/dashboard") ยกเลิก
                    button.btn.btn-primary.px-5.shadow(type="submit")
@@ -87,35 +87,35 @@ html(lang="en")
     include fragments/footer.pug
 
     script.
-        // Update Options When Year Changes
+        // อัปเดตตัวเลือกเมื่อปีการศึกษาเปลี่ยน
         function updateOptions() {
              const year = document.getElementById('education_year').value;
              window.location.href = `/subjects/add?year=${year}`;
         }
 
-        // Update Department Options Based on Education Level
+        // อัปเดตตัวเลือกแผนกตามระดับชั้น
         function updateDepartmentOptions() {
             const year = document.getElementById('education_year').value;
             const level = document.getElementById('education_level').value;
             const deptSelect = document.getElementById('department');
             const roomSelect = document.getElementById('room');
 
-            // Reset department and room dropdowns
+            // รีเซ็ตดรอปดาวน์แผนกและห้อง
             deptSelect.innerHTML = '<option value="0">-- เลือกแผนก --</option>';
             roomSelect.innerHTML = '<option value="0">-- เลือกห้อง --</option>';
             roomSelect.disabled = true;
 
-            // Check if prerequisites are selected
+            // ตรวจสอบว่าได้เลือกข้อมูลพื้นฐานครบหรือไม่
             if (!year || level === '0') {
                 deptSelect.disabled = true;
                 return;
             }
 
-            // Enable and show loading state
+            // เปิดใช้งานและแสดงสถานะกำลังโหลด
             deptSelect.disabled = false;
             deptSelect.innerHTML = '<option value="0">กำลังโหลด...</option>';
 
-            // Fetch filtered departments from API
+            // ดึงข้อมูลแผนกที่ถูกกรองจาก API
             fetch(`/api/filtered-departments?year=${encodeURIComponent(year)}&level=${encodeURIComponent(level)}`)
                 .then(res => res.json())
                 .then(data => {
@@ -140,27 +140,27 @@ html(lang="en")
                 });
         }
 
-        // Update Room Options Based on Level and Department
+        // อัปเดตตัวเลือกห้องตามระดับชั้นและแผนก
         function updateRoomOptions() {
             const year = document.getElementById('education_year').value;
             const level = document.getElementById('education_level').value;
             const dept = document.getElementById('department').value;
             const roomSelect = document.getElementById('room');
 
-            // Reset room dropdown
+            // รีเซ็ตดรอปดาวน์ห้อง
             roomSelect.innerHTML = '<option value="0">-- เลือกห้อง --</option>';
 
-            // Check if all prerequisites are selected
+            // ตรวจสอบว่าได้เลือกข้อมูลพื้นฐานทั้งหมดหรือไม่
             if (!year || level === '0' || dept === '0') {
                 roomSelect.disabled = true;
                 return;
             }
 
-            // Enable and show loading state
+            // เปิดใช้งานและแสดงสถานะกำลังโหลด
             roomSelect.disabled = false;
             roomSelect.innerHTML = '<option value="0">กำลังโหลด...</option>';
 
-            // Fetch filtered rooms from API
+            // ดึงข้อมูลห้องที่ถูกกรองจาก API
             fetch(`/api/filtered-rooms?year=${encodeURIComponent(year)}&level=${encodeURIComponent(level)}&dept=${encodeURIComponent(dept)}`)
                 .then(res => res.json())
                 .then(data => {
@@ -185,29 +185,29 @@ html(lang="en")
                 });
         }
 
-        // Add Event Listeners
+        // เพิ่ม Event Listeners
         document.addEventListener('DOMContentLoaded', function() {
             const levelSelect = document.getElementById('education_level');
             const deptSelect = document.getElementById('department');
             const roomSelect = document.getElementById('room');
 
-            // Initially disable department and room dropdowns
+            // ปิดการใช้งานดรอปดาวน์แผนกและห้องตอนเริ่มต้น
             deptSelect.disabled = true;
             roomSelect.disabled = true;
 
-            // Cascading filters:
-            // Level changes → Update departments AND reset room
+            // ตัวกรองแบบเรียงซ้อน:
+            // ระดับชั้นเปลี่ยน → อัปเดตแผนกและรีเซ็ตห้อง
             levelSelect.addEventListener('change', function() {
                 updateDepartmentOptions();
             });
 
-            // Department changes → Update rooms
+            // แผนกเปลี่ยน → อัปเดตห้อง
             deptSelect.addEventListener('change', function() {
                 updateRoomOptions();
             });
         });
 
-        // Form Submission Validation (SweetAlert2)
+        // การตรวจสอบความถูกต้องของฟอร์ม (SweetAlert2)
         document.getElementById('addSubjectForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const level = document.getElementById('education_level').value;
@@ -224,7 +224,7 @@ html(lang="en")
                  return;
             }
 
-            // Submit if valid
+            // ส่งข้อมูลหากถูกต้อง
             this.submit();
         });
 

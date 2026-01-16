@@ -13,7 +13,7 @@ html(lang="en")
                 | โปรไฟล์ของฉัน
             .card-body.p-0
               .row.g-0
-                //- Profile Sidebar
+                //- แถบด้านข้างโปรไฟล์
                 .col-12.col-lg-4.bg-light.p-5.text-center.d-flex.flex-column.justify-content-center.align-items-center
                   .position-relative.d-inline-block.mb-4
                     i.bi.bi-person-circle.text-secondary(style="font-size: 140px;")
@@ -32,10 +32,10 @@ html(lang="en")
                       | สมาชิกตั้งแต่: 
                       span.fw-bold 2025
 
-                //- Form Section
+                //- ส่วนฟอร์ม
                 .col-12.col-lg-8.p-5
                   form(action="/profile", method="post")
-                    //- Personal Info Section
+                    //- ส่วนข้อมูลส่วนตัว
                     h5.text-primary.fw-bold.mb-3
                       i.bi.bi-person-vcard.me-2
                       | ข้อมูลส่วนตัว
@@ -61,7 +61,7 @@ html(lang="en")
                     
                     hr.my-4
 
-                    //- Password Section
+                    //- ส่วนรหัสผ่าน
                     h5.text-primary.fw-bold.mb-3
                       i.bi.bi-shield-lock.me-2
                       | เปลี่ยนรหัสผ่าน
@@ -82,7 +82,7 @@ html(lang="en")
                             i.bi.bi-key-fill.text-muted
                           input.form-control.shadow-sm(type="password", name="confirm_password", id="confirm_password", placeholder="••••••••", style="border-radius: 0 10px 10px 0;")
 
-                    //- Action Buttons
+                    //- ปุ่มดำเนินการ
                     .d-flex.justify-content-end.gap-2.mt-5
                       a.btn.btn-outline-secondary.px-4.rounded-pill(href="/dashboard") 
                         i.bi.bi-x-lg.me-2

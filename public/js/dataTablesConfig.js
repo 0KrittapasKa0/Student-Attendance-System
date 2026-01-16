@@ -1,25 +1,25 @@
 /**
  * ========================================
- * DataTables Configuration
- * Student Attendance System
+ * การตั้งค่า DataTables
+ * ระบบเช็คชื่อนักเรียน
  * ========================================
  * 
- * This file initializes and configures DataTables
- * with Thai language support and custom styling.
+ * ไฟล์นี้ใช้สำหรับตั้งค่า DataTables
+ * ด้วยภาษาไทยและรูปแบบที่กำหนดเอง
  * 
- * Compatible with jQuery Slim (no animations)
+ * รองรับกับ jQuery Slim (ไม่มีแอนิเมชั่น)
  */
 
-// Wait for DOM to be ready
+// รอ DOM โหลดเสร็จ
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Check if DataTable library is loaded
+    // ตรวจสอบว่าโหลดไลบรารี DataTable หรือไม่
     if (typeof $ === 'undefined' || typeof $.fn.DataTable === 'undefined') {
         console.warn('jQuery or DataTables library not loaded');
         return;
     }
 
-    // Thai Language Configuration
+    // การตั้งค่าภาษาไทย
     const thaiLanguage = {
         "emptyTable": "ไม่มีข้อมูล",
         "info": "แสดง _START_ ถึง _END_ จาก _TOTAL_ รายการ",
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // Default DataTable Configuration
+    // การตั้งค่า DataTable เริ่มต้น
     const defaultConfig = {
         language: thaiLanguage,
         pageLength: 10,
@@ -55,13 +55,13 @@ document.addEventListener('DOMContentLoaded', function () {
         pagingType: "simple_numbers",
         info: true,
         stateSave: true,
-        stateDuration: 60 * 60, // State lasts for 1 hour
+        stateDuration: 60 * 60, // สถานะจะถูกเก็บไว้ 1 ชั่วโมง
 
-        // Init complete callback - style elements after init
+        // Callback เมื่อเริ่มต้นเสร็จ - จัดรูปแบบหลังจากเริ่มต้น
         initComplete: function (settings, json) {
             const wrapper = $(this).closest('.dataTables_wrapper');
 
-            // Style the search input
+            // จัดรูปแบบช่องค้นหา
             wrapper.find('.dataTables_filter input')
                 .addClass('form-control form-control-sm')
                 .css({
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 })
                 .attr('placeholder', 'พิมพ์คำค้นหา...');
 
-            // Style the length select
+            // จัดรูปแบบตัวเลือกจำนวนรายการ
             wrapper.find('.dataTables_length select')
                 .addClass('form-select form-select-sm')
                 .css({
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     'margin': '0 8px'
                 });
 
-            // Style pagination buttons
+            // จัดรูปแบบปุ่มเลขหน้า
             wrapper.find('.dataTables_paginate')
                 .addClass('mt-3');
 
@@ -88,11 +88,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // Initialize #reportingTable (Dashboard main table)
+    // เริ่มต้น #reportingTable (ตารางหลักของ Dashboard)
     const reportingTable = document.getElementById('reportingTable');
     if (reportingTable) {
         try {
-            // Check if already initialized
+            // ตรวจสอบว่าเริ่มต้นแล้วหรือไม่
             if ($.fn.DataTable.isDataTable('#reportingTable')) {
                 console.log('DataTable already initialized: #reportingTable');
                 return;
@@ -101,11 +101,11 @@ document.addEventListener('DOMContentLoaded', function () {
             $('#reportingTable').DataTable({
                 ...defaultConfig,
                 pageLength: 10,
-                order: [], // No default sort - keep server order
+                order: [], // ไม่มีการเรียงลำดับเริ่มต้น - รักษาลำดับจากเซิร์ฟเวอร์
                 columnDefs: [
                     {
                         orderable: false,
-                        targets: -1 // Last column (Actions) - not sortable
+                        targets: -1 // คอลัมน์สุดท้าย (การดำเนินการ) - ไม่สามารถเรียงลำดับได้
                     }
                 ]
             });
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Generic initialization for any table with .init-datatable class
+    // เริ่มต้นแบบทั่วไปสำหรับตารางใดๆ ที่มี class .init-datatable
     document.querySelectorAll('table.init-datatable').forEach(function (table) {
         if (!$.fn.DataTable.isDataTable(table)) {
             try {
@@ -131,10 +131,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /**
- * Utility Functions
+ * ฟังก์ชั่นเสริม
  */
 
-// Refresh DataTable data
+// รีเฟรชข้อมูล DataTable
 function refreshDataTable(selector) {
     var table = $(selector);
     if (table.length && $.fn.DataTable.isDataTable(table)) {
@@ -142,7 +142,7 @@ function refreshDataTable(selector) {
     }
 }
 
-// Search within a DataTable
+// ค้นหาใน DataTable
 function searchDataTable(selector, searchTerm) {
     var table = $(selector);
     if (table.length && $.fn.DataTable.isDataTable(table)) {
@@ -150,7 +150,7 @@ function searchDataTable(selector, searchTerm) {
     }
 }
 
-// Clear all filters
+// ล้างตัวกรองทั้งหมด
 function clearDataTableFilters(selector) {
     var table = $(selector);
     if (table.length && $.fn.DataTable.isDataTable(table)) {
@@ -158,7 +158,7 @@ function clearDataTableFilters(selector) {
     }
 }
 
-// Go to specific page
+// ไปยังหน้าที่ระบุ
 function goToPage(selector, pageNumber) {
     var table = $(selector);
     if (table.length && $.fn.DataTable.isDataTable(table)) {
@@ -166,7 +166,7 @@ function goToPage(selector, pageNumber) {
     }
 }
 
-// Get page info
+// ดึงข้อมูลหน้า
 function getPageInfo(selector) {
     var table = $(selector);
     if (table.length && $.fn.DataTable.isDataTable(table)) {
@@ -175,7 +175,7 @@ function getPageInfo(selector) {
     return null;
 }
 
-// Destroy and allow reinit
+// ทำลายและอนุญาตให้เริ่มต้นใหม่ได้
 function destroyDataTable(selector) {
     var table = $(selector);
     if (table.length && $.fn.DataTable.isDataTable(table)) {

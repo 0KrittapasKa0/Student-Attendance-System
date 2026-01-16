@@ -4,7 +4,7 @@ html(lang="en")
   body
     include fragments/navbar.pug
     .row.justify-content-center.align-items-start.mx-lg-5
-      //- Filter Section
+      //- ส่วนตัวกรองข้อมูล
       .col-12.col-lg-3.mb-4.mb-lg-0
         .container.bg-white.p-4.rounded-4.shadow-sm.d-flex.flex-column.sticky-top(style="top: 20px; z-index: 900;")
           h5.mb-3.text-primary.border-bottom.pb-2.d-flex.align-items-center
@@ -76,7 +76,7 @@ html(lang="en")
             const deptSelect = document.getElementById('department');
             const roomSelect = document.getElementById('room');
 
-            // Reset options
+            // รีเซ็ตตัวเลือก
             const resetSelect = (sel) => { sel.innerHTML = '<option value="0" selected>-- ทั้งหมด --</option>'; };
             resetSelect(levelSelect);
             resetSelect(deptSelect);
@@ -115,7 +115,7 @@ html(lang="en")
                 .catch(err => console.error(err));
         }
 
-      //- Content Section
+      //- ส่วนเนื้อหา
       .col-12.col-lg-9
         .container.bg-white.p-4.rounded-4.shadow-sm
           .d-flex.justify-content-between.align-items-center.mb-4.border-bottom.pb-3
@@ -173,7 +173,7 @@ html(lang="en")
             .d-flex.justify-content-center.mt-3.text-muted.small
                | แสดงทั้งหมด #{resultsObj.length} รายวิชา
           else
-            //- Empty State
+            //- สถานะว่างเปล่า
             .text-center.py-5
               img.mb-3.opacity-50(src="/images/logo.webp", alt="No Data", width="80")
               h5.text-muted ไม่พบรายวิชา
@@ -186,7 +186,7 @@ html(lang="en")
     
     script(src="/js/dataTablesConfig.js")
     script.
-      // SweetAlert2 for Delete Confirmation
+      // SweetAlert2  สำหรับยืนยันการลบ
       document.querySelectorAll('.delete-subject-btn').forEach(btn => {
         btn.addEventListener('click', function(e) {
           e.preventDefault();

@@ -4,7 +4,7 @@ const getDay = () => {
     return getDateObj().getDate();
 }
 const getMonth = () => {
-    return getDateObj().getMonth() + 1; // 0-indexed, so add 1
+    return getDateObj().getMonth() + 1; // เริ่มจาก 0 ดังนั้นต้องบวก 1
 }
 const getYear = () => {
     return getDateObj().getFullYear();

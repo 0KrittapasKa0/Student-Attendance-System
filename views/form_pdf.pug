@@ -4,7 +4,7 @@ html(lang="th")
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title Document
-    //- Google Fonts - Noto Sans Thai (เข้ากันได้ดีกับ PhantomJS และ Hosting)
+    //- Google Fonts - Noto Sans Thai (รองรับ PhantomJS และ Hosting)
     link(rel="preconnect", href="https://fonts.googleapis.com")
     link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
     link(href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap", rel="stylesheet")
@@ -58,7 +58,7 @@ html(lang="th")
                       span(style="color: red; font-weight: bold;") X
                     else
                       span= statusArray[index2]
-                    //- Show note if it exists and is not empty
+                    //- แสดงหมายเหตุถ้ามีและไม่ว่าง
                     - var currentNote = notesArray[index2] ? notesArray[index2].trim() : '';
                     if currentNote && currentNote !== '' && currentNote !== 'null'
                       br
